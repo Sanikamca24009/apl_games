@@ -1,26 +1,446 @@
-@import "tailwindcss";
+/* Small reset (plain CSS, no Tailwind, so no native binaries are needed to build). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+ol,
+ul {
+  margin: 0;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+summary {
+  display: block;
+}
 
+/* Colours taken from the Nexcore Alliance logo: its blue, its orange X, its charcoal. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f5f4f1;
+  --surface: #ffffff;
+  --ink: #1c1d1f;
+  --muted: #55585d;
+  --line: #e0ddd6;
+  --blue: #0295db;
+  --blue-ink: #0670a6;
+  --orange: #dd4f1d;
+  --orange-ink: #bd3f12;
+  --radius: 10px;
+  --gutter: clamp(20px, 4vw, 64px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 6px;
+}
+.skip:focus {
+  top: 12px;
+}
+
+/* Header: a thin band in the logo's two colours, then the logo. */
+.bar {
+  background: var(--surface);
+  border-top: 4px solid var(--blue);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.bar::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 0;
+  width: 22%;
+  height: 4px;
+  background: var(--orange);
+}
+.bar__in {
+  height: 76px;
+  display: flex;
+  align-items: center;
+}
+.bar__logo {
+  height: 48px;
+  width: auto;
+}
+
+/* Main stage: title column and the six sports. */
+.stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: center;
+  padding-block: clamp(32px, 6vh, 72px);
+}
+
+.intro {
+  grid-column: 1 / span 4;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 12px;
+}
+.intro__title {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: clamp(64px, 7.4vw, 116px);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.intro__title span {
+  display: block;
+  color: var(--blue-ink);
+}
+.intro__lead {
+  margin: 28px 0 0;
+  max-width: 30ch;
+  font-size: 19px;
+  color: var(--muted);
+}
+.intro__fact {
+  margin: 28px 0 0;
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 34ch;
+}
+.intro__fact strong {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--orange-ink);
+}
+
+.sports {
+  grid-column: 5 / span 8;
+}
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Sport card */
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
+}
+.card__photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--line);
+}
+.card__photo img {
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+.card__body {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 16px 18px;
+}
+.card__num {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--orange-ink);
+  font-variant-numeric: tabular-nums;
+}
+.card__name {
+  min-width: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(26px, 2.2vw, 34px);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.card__go {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.25s var(--ease);
+}
+.card__soon {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.2;
+}
+
+a.card:hover {
+  transform: translateY(-2px);
+  border-color: #cfcbc2;
+  box-shadow: 0 14px 28px -18px rgb(28 29 31 / 0.45);
+}
+a.card:hover .card__photo img {
+  transform: scale(1.03);
+}
+a.card:hover .card__go,
+a.card:focus-visible .card__go {
+  background: var(--blue-ink);
+  border-color: var(--blue-ink);
+  color: #fff;
+}
+a.card:hover .card__go svg {
+  transform: translate(1px, -1px);
+}
+a.card:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+a.card:focus-visible {
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
+.card--off .card__photo img {
+  filter: grayscale(1) contrast(0.9);
+  opacity: 0.75;
+}
+.card--off .card__name {
+  color: var(--muted);
+}
+
+/* Footer: one line, credits open on click. */
+.foot {
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.foot__in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px 24px;
+  padding-block: 16px;
+}
+.credits summary {
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  min-height: 24px;
+}
+.credits summary::-webkit-details-marker {
+  display: none;
+}
+.credits summary:hover {
+  text-decoration-color: currentColor;
+}
+.credits ul {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.credits a {
+  color: var(--blue-ink);
+}
+
+/* Entrance on load, once. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] > * {
+    animation: rise 0.7s var(--ease) both;
+  }
+  [data-enter] > *:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  [data-enter] > *:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .grid__item {
+    animation: rise 0.6s var(--ease) both;
+    animation-delay: calc(0.18s + var(--i) * 0.05s);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Tablet: title on top, sports below */
+@media (max-width: 1179px) {
+  .stage {
+    display: block;
+  }
+  .intro {
+    padding-right: 0;
+    margin-bottom: 40px;
+  }
+  .intro__title {
+    font-size: clamp(56px, 11vw, 96px);
+  }
+  .intro__title span {
+    display: inline;
+  }
+}
+@media (max-width: 899px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phone: each sport becomes a row, photo on the left. */
+@media (max-width: 639px) {
+  body {
+    font-size: 16px;
+  }
+  .bar__in {
+    height: 64px;
+  }
+  .bar__logo {
+    height: 38px;
+  }
+  .stage {
+    padding-block: 28px 36px;
+  }
+  .intro {
+    margin-bottom: 28px;
+  }
+  .intro__title {
+    font-size: clamp(48px, 15vw, 64px);
+  }
+  .intro__title span {
+    display: block;
+  }
+  .intro__lead {
+    margin-top: 18px;
+    font-size: 17px;
+  }
+  .intro__fact {
+    margin-top: 18px;
+    padding-top: 14px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .card__photo {
+    flex: 0 0 112px;
+    aspect-ratio: auto;
+    min-height: 88px;
+  }
+  .card__body {
+    flex: 1;
+    padding: 12px 14px;
+  }
+  .card__name {
+    font-size: 28px;
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 379px) {
+  .card__photo {
+    flex-basis: 84px;
+  }
+  .card__body {
+    gap: 8px;
+    padding: 10px 10px 10px 12px;
+  }
+  .card__name {
+    font-size: 24px;
+  }
+  .card__go {
+    width: 36px;
+    height: 36px;
+  }
+  .card__soon {
+    font-size: 12px;
+  }
 }

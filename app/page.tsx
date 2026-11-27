@@ -1,69 +1,125 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
+import { sports } from "./sports";
+
+const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+const count = (n: number) => words[n] ?? String(n);
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+function Arrow() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export default function Home() {
+  const open = sports.filter((s) => s.href).length;
+  const pending = sports.filter((s) => !s.href).map((s) => s.name);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <a className="skip" href="#sports">
+        Skip to the sports
+      </a>
+      <header className="bar">
+        <div className="wrap bar__in">
+          <Image
+            src="/nexcore-alliance.png"
+            alt="Nexcore Alliance"
+            width={242}
+            height={74}
+            priority
+            className="bar__logo"
+          />
+        </div>
+      </header>
+
+      <main className="wrap stage">
+        <section className="intro" data-enter>
+          <h1 className="intro__title">
+            Alliance <span>Premier</span> League
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="intro__lead">
+            The Nexcore Alliance sports league. Pick your sport to go to its page.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <p className="intro__fact">
+            <strong>{cap(count(sports.length))} sports</strong>
+            <span>
+              {cap(count(open))} open now
+              {pending.length > 0 && `, ${pending.join(" and ")} opens soon`}
+            </span>
+          </p>
+        </section>
+
+        <section id="sports" className="sports" aria-labelledby="sports-title">
+          <h2 id="sports-title" className="sr-only">
+            Sports
+          </h2>
+          <ol className="grid">
+            {sports.map((s, i) => {
+              const inner = (
+                <>
+                  <span className="card__photo">
+                    <Image
+                      src={s.image}
+                      alt={s.alt}
+                      fill
+                      sizes="(max-width: 639px) 112px, (max-width: 1023px) 45vw, 22vw"
+                      priority={i < 3}
+                    />
+                  </span>
+                  <span className="card__body">
+                    <span className="card__num" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="card__name">{s.name}</span>
+                    {s.href ? (
+                      <span className="card__go">
+                        <Arrow />
+                      </span>
+                    ) : (
+                      <span className="card__soon">Coming soon</span>
+                    )}
+                  </span>
+                </>
+              );
+              return (
+                <li key={s.name} className="grid__item" style={{ "--i": i } as CSSProperties}>
+                  {s.href ? (
+                    <a className="card" href={s.href} aria-label={`Open the ${s.name} page`}>
+                      {inner}
+                    </a>
+                  ) : (
+                    <div className="card card--off">
+                      {inner}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
       </main>
-    </div>
+
+      <footer className="foot">
+        <div className="wrap foot__in">
+          <span>© Nexcore Alliance</span>
+          <details className="credits">
+            <summary>Photographs via Wikimedia Commons</summary>
+            <ul>
+              {sports.map((s) => (
+                <li key={s.name}>
+                  {s.name}:{" "}
+                  <a href={s.credit.page}>photo by {s.credit.by}</a>,{" "}
+                  <a href={s.credit.licenceUrl}>{s.credit.licence}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
+      </footer>
+    </>
   );
 }
