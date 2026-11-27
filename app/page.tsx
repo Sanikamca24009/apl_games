@@ -42,7 +42,7 @@ export default function Home() {
             Alliance <span>Premier</span> League
           </h1>
           <p className="intro__lead">
-            The Nexcore Alliance sports league. Pick your sport to go to its page.
+            The Alliance Group of Companies sports league. Pick your sport to go to its page.
           </p>
           <p className="intro__fact">
             <strong>{cap(count(sports.length))} sports</strong>

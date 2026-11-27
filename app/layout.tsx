@@ -24,7 +24,7 @@ const body = localFont({
 export const metadata: Metadata = {
   title: "Alliance Premier League | Nexcore Alliance",
   description:
-    "The Nexcore Alliance sports league: BGMI, Cricket, Badminton, Carrom, Football and Chess. Pick a sport to go to its page.",
+    "The Alliance Group of Companies sports league: BGMI, Cricket, Badminton, Carrom, Football and Chess. Pick a sport to go to its page.",
 };
 
 export const viewport: Viewport = {
