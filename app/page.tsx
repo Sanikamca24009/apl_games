@@ -28,8 +28,8 @@ export default function Home() {
           <Image
             src="/nexcore-alliance.png"
             alt="Nexcore Alliance"
-            width={242}
-            height={74}
+            width={914}
+            height={261}
             priority
             className="bar__logo"
           />
@@ -106,18 +106,6 @@ export default function Home() {
       <footer className="foot">
         <div className="wrap foot__in">
           <span>© Nexcore Alliance</span>
-          <details className="credits">
-            <summary>Photographs via Wikimedia Commons</summary>
-            <ul>
-              {sports.map((s) => (
-                <li key={s.name}>
-                  {s.name}:{" "}
-                  <a href={s.credit.page}>photo by {s.credit.by}</a>,{" "}
-                  <a href={s.credit.licenceUrl}>{s.credit.licence}</a>
-                </li>
-              ))}
-            </ul>
-          </details>
         </div>
       </footer>
     </>
